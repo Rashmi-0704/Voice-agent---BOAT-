@@ -1,0 +1,48 @@
+{
+  "name": "book_replacement",
+  "description": "Use this only after the caller picked one date and slot from get_pickup_slots, you read back the product, problem, date and slot, and the caller then said a clear yes. Choosing a slot is not a yes. Never call it twice for the same booking.",
+  "pre_call_message": {
+    "en": "Perfect. I am booking your replacement now.",
+    "hi": "धन्यवाद। मैं आपका replacement book कर रही हूँ।"
+  },
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "order_id": {
+        "type": "string",
+        "description": "Order ID from verify_customer, for example BOAT-482301."
+      },
+      "issue": {
+        "type": "string",
+        "description": "Same issue value you sent to check_warranty."
+      },
+      "pickup_date": {
+        "type": "string",
+        "description": "Date the caller chose, in YYYY-MM-DD format, for example 2026-12-24."
+      },
+      "slot": {
+        "type": "string",
+        "description": "Slot the caller chose: morning, afternoon or evening."
+      }
+    },
+    "required": [
+      "order_id",
+      "issue",
+      "pickup_date",
+      "slot"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "POST",
+    "param": {
+      "order_id": "%(order_id)s",
+      "issue": "%(issue)s",
+      "pickup_date": "%(pickup_date)s",
+      "slot": "%(slot)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/d2c/replacements",
+    "api_token": "Bearer YOUR_CLASS_KEY",
+    "headers": {}
+  }
+}
