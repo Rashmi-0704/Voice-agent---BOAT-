@@ -56,9 +56,9 @@ flowchart TD
 ## Results
 22 test cases on 23 December 2026: 17 pass, 5 partial, 0 fail. Four were voice calls, the rest text chat, and a few ran on earlier versions; each row in the log says which. The 5 partial cases need a live transfer. This build raises a ticket and gives a callback time instead.
 
-Reply time on the 13:03 English call: median 0.5 s, worst 1.1 s over 13 replies. That is from the end of turn being detected to the first audio, and excludes the 1.4 s pause setting used on that call.
+Reply time on the final English call (13:35, Deepgram Flux): median 0.7 s, worst 2.2 s over 12 replies. That is from the end of turn being detected to the first audio. It excludes the time taken to detect that the caller has stopped speaking.
 
-After these tests, speech to text moved from Deepgram nova-3 to Flux, and language switching became automatic, to cut the wait before each reply. The results above were measured before that change.
+Only the happy path was re-run by voice on the final settings. The other rows ran on earlier settings, and automatic Hindi switching has not yet been tested on a voice call.
 
 - [Pitch deck](https://docs.google.com/presentation/d/1xz8LrvJqME6JZVgfnmiDfirU4JVehwId1c0GceLrm0M/edit?usp=drivesdk)
 - [Eval sheet](https://docs.google.com/spreadsheets/d/1oNRlj2HnJzxlxek5FNLUFr2V8SNQZujCCrKi238PoT0/edit?usp=drivesdk)
